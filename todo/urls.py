@@ -6,5 +6,6 @@ app_name = 'todo'
 
 urlpatterns = [
     path('', views.home, name='home'),
+    path('add', views.add, name='add'),
     path('del/<int:id>', views.eliminar, name="eliminar")
 ]

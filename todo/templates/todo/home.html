@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <title>Document</title>
+
+    <style>
+      body {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        background-image: url(https://wallpapers.com/images/hd/1920x1080-full-hd-nature-clear-lake-and-flowers-5et15sh9gemfv0jt.jpg);
+        background-repeat: no-repeat;
+        background-size: 100%;
+        font-weight: bolder;
+        font-family: fantasy;
+        animation: mudar_fundo 20s steps(1, end) infinite;
+      }
+
+      @keyframes mudar_fundo {
+        0% {
+        }
+        25% {
+          background-image: url(https://i.redd.it/23gzr0slbrpf1.jpeg);
+          background-repeat: no-repeat;
+        }
+
+        50% {
+          background-image: url(https://wallpapers.com/images/hd/island-meets-the-magneficent-pond-j9a17r3emes9xqvn.jpg);
+          background-repeat: no-repeat;
+        }
+
+        75% {
+          background-image: url(https://www.10wallpaper.com/wallpaper/1920x1080/1607/Calm_lake_nature_scenery_theme_wallpaper_18_1920x1080.jpg);
+          background-repeat: no-repeat;
+        }
+
+        100% {
+        }
+      }
+
+      .duck {
+        position: absolute;
+        width: 300px;
+        bottom: 0;
+        transform: scaleX(-1);
+        right: 90%;
+        animation: deslizar 5s linear infinite, tremerzinho 0.3s ease infinite;
+        overflow: hidden;
+      }
+
+      .duckzinho1 {
+        position: absolute;
+        width: 150px;
+        bottom: 0;
+        transform: scaleX(-1);
+        right: 105%;
+        animation: patinho 5s linear infinite, tremerzinho 0.3s ease infinite;
+        overflow: hidden;
+      }
+
+      .duckzinho2 {
+        position: absolute;
+        width: 150px;
+        bottom: 0;
+        transform: scaleX(-1);
+        right: 115%;
+        animation: patinho2 5s linear infinite, tremerzinho 0.3s ease infinite;
+        overflow: hidden;
+      }
+
+      .duckzinho3 {
+        position: absolute;
+        width: 150px;
+        bottom: 0;
+        transform: scaleX(-1);
+        right: 125%;
+        animation: patinho3 5s linear infinite, tremerzinho 0.3s ease infinite;
+        overflow: hidden;
+      }
+
+      .duckzinho4 {
+        position: absolute;
+        width: 150px;
+        bottom: 0;
+        transform: scaleX(-1);
+        right: 135%;
+        animation: patinho4 5s linear infinite, tremerzinho 0.3s ease infinite;
+        overflow: hidden;
+      }
+
+      @keyframes deslizar {
+        100% {
+          right: 0%;
+        }
+      }
+
+      @keyframes patinho {
+        100% {
+          right: 15%;
+        }
+      }
+
+      @keyframes patinho2 {
+        100% {
+          right: 25%;
+        }
+      }
+
+      @keyframes patinho3 {
+        100% {
+          right: 35%;
+        }
+      }
+
+      @keyframes patinho4 {
+        100% {
+          right: 45%;
+        }
+      }
+
+      ul,
+      h1 {
+        text-align: center;
+        font-size: 50px;
+        color: azure;
+      }
+
+      h1 {
+        animation: lgvb 1s ease-in-out infinite alternate;
+      }
+
+      ul {
+        font-size: 25px;
+        animation: lgvt 1s ease-in-out infinite alternate;
+      }
+
+      @keyframes lgvt {
+        0% {
+          color: rgb(146, 223, 2);
+        }
+        50% {
+          color: rgb(1, 198, 202);
+        }
+        100% {
+          color: rgb(134, 34, 181);
+        }
+      }
+
+      @keyframes lgvb {
+        0% {
+          color: rgb(134, 34, 181);
+        }
+        50% {
+          color: rgb(146, 223, 2);
+        }
+        100% {
+          color: rgb(1, 198, 202);
+        }
+      }
+
+      @keyframes tremerzinho {
+        0% {
+          transform: rotateX(10deg) scaleX(-1);
+        }
+        50% {
+          transform: rotateX(-20deg) scaleX(-1);
+        }
+        100% {
+          transform: rotateX(10deg) scaleX(-1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Tarefas por fazer: {{numero}}</h1>
+
+      {%for i in tarefas%}
+      <br />
+      <ul>
+        <li>
+          {{i.id}} - {{i}} - {{i.realizado}}
+          <a href="{% url 'todo:eliminar' i.id %}" class="btn btn-danger"
+            >Apagar</a
+          >
+        </li>
+      </ul>
+      {% endfor %}
+    </header>
+    <img
+      class="duck"
+      src="https://pngmax.com/_next/image?url=https%3A%2F%2Fpng-max.s3.ap-south-1.amazonaws.com%2Flow%2Fa756e733-a60d-4e90-9c5b-34c058603ca2.png&w=1200&q=75"
+      alt=""
+    />
+    <img
+      class="duckzinho1"
+      src="https://png.pngtree.com/png-vector/20250623/ourmid/pngtree-duckling-isolated-on-a-transparent-background-png-image_16583315.png"
+      alt=""
+    />
+    <img
+      class="duckzinho2"
+      src="https://png.pngtree.com/png-vector/20250623/ourmid/pngtree-duckling-isolated-on-a-transparent-background-png-image_16583315.png"
+      alt=""
+    />
+    <img
+      class="duckzinho3"
+      src="https://png.pngtree.com/png-vector/20250623/ourmid/pngtree-duckling-isolated-on-a-transparent-background-png-image_16583315.png"
+      alt=""
+    />
+    <img
+      class="duckzinho4"
+      src="https://png.pngtree.com/png-vector/20250623/ourmid/pngtree-duckling-isolated-on-a-transparent-background-png-image_16583315.png"
+      alt=""
+    />
+
+    <img src="" alt="" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
